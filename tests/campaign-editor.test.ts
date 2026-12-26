@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 const actionState=vi.hoisted(()=>({repo:null as import('../src/lib/repository').Repository|null}));
 vi.mock('next/navigation',()=>({useRouter:()=>({push:()=>{},refresh:()=>{}}),forbidden:()=>{throw new Error('403 Forbidden');}}));
 vi.mock('@/lib/admin',()=>({requireAdmin:async()=>({email:'editor@example.com'}),requireRole:async()=>({role:'editor',bootstrap:false}),AdminAuthError:class AdminAuthError extends Error {status=403;}}));
-vi.mock('@/lib/supabase-repository',()=>({SupabaseRepository:vi.fn().mockImplementation(()=>actionState.repo)}));
+vi.mock('@/lib/supabase-repository',()=>({SupabaseRepository:vi.fn().mockImplementation(function(){return actionState.repo;})}));
 import { MemoryRepository } from '../src/lib/memory-repository';
 import { exampleCampaignSeed, EXAMPLE_LINK_URL, EXAMPLE_SECOND_LINK_URL } from '../src/lib/seed-data';
 import { DISCLOSURE, DISCLOSURE_URL, OTHER_URL, setDisclosureEnv } from './disclosure-fixture';

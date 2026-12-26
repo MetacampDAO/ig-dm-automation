@@ -8,7 +8,7 @@ import { databaseError } from '../src/lib/database-error';
 
 const state=vi.hoisted(()=>({requireAdmin:vi.fn(),requireRole:vi.fn(),repo:null as Repository|null}));
 vi.mock('@/lib/admin',async(importOriginal)=>({...await importOriginal<typeof import('../src/lib/admin')>(),requireAdmin:state.requireAdmin,requireRole:state.requireRole}));
-vi.mock('@/lib/supabase-repository',()=>({SupabaseRepository:vi.fn().mockImplementation(()=>state.repo)}));
+vi.mock('@/lib/supabase-repository',()=>({SupabaseRepository:vi.fn().mockImplementation(function(){return state.repo;})}));
 vi.mock('next/navigation',()=>({forbidden:()=>{throw new Error('403 Forbidden');},redirect:(path:string)=>{throw new Error(`redirect:${path}`);}}));
 import { createCampaign, saveCampaign, duplicateCampaign, resolvePostLink, deleteCampaign, archiveCampaign } from '../src/app/admin/campaigns/actions';
 import { setCampaignReview, setCampaignStatus } from '../src/app/admin/actions';
